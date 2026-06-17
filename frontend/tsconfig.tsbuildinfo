@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/JointControls.tsx","./src/components/PosePanel.tsx","./src/components/RobotViewer.tsx","./src/components/TopBar.tsx","./src/hooks/useWebSocket.ts","./src/store/robotStore.ts","./src/types/robot.ts"],"version":"5.9.3"}

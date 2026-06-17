@@ -1,0 +1,123 @@
+{
+  "$schema": "./robot.schema.json",
+  "id": "demo",
+  "metadata": {
+    "name": "6DoF Arm",
+    "description": "6-axis servo-driven robotic arm with gripper end-effector.",
+    "version": "0.1.0",
+    "author": "azzar"
+  },
+  "joints": [
+    {
+      "id": "j1",
+      "name": "Base Rotation",
+      "type": "revolute",
+      "min": 0,
+      "max": 180,
+      "home": 92,
+      "axis": "y",
+      "parentLink": "base",
+      "childLink": "shoulder_to_elbow"
+    },
+    {
+      "id": "j2",
+      "name": "Shoulder",
+      "type": "revolute",
+      "min": 30,
+      "max": 150,
+      "home": 85,
+      "axis": "z",
+      "parentLink": "base",
+      "childLink": "shoulder_to_elbow"
+    },
+    {
+      "id": "j3",
+      "name": "Elbow",
+      "type": "revolute",
+      "min": 0,
+      "max": 180,
+      "home": 45,
+      "axis": "z",
+      "parentLink": "shoulder_to_elbow",
+      "childLink": "elbow_to_wrist"
+    },
+    {
+      "id": "j4",
+      "name": "Wrist Rotation",
+      "type": "revolute",
+      "min": 0,
+      "max": 180,
+      "home": 108,
+      "axis": "x",
+      "parentLink": "elbow_to_wrist",
+      "childLink": "wrist_to_gripper"
+    },
+    {
+      "id": "j5",
+      "name": "Wrist Bend",
+      "type": "revolute",
+      "min": 0,
+      "max": 180,
+      "home": 80,
+      "axis": "z",
+      "parentLink": "elbow_to_wrist",
+      "childLink": "wrist_to_gripper"
+    },
+    {
+      "id": "j6",
+      "name": "Gripper",
+      "type": "revolute",
+      "min": 90,
+      "max": 180,
+      "home": 152,
+      "axis": "x",
+      "parentLink": "wrist_to_gripper",
+      "childLink": "wrist_to_gripper"
+    }
+  ],
+  "links": [
+    {
+      "id": "base",
+      "name": "Base",
+      "length": 60
+    },
+    {
+      "id": "shoulder_to_elbow",
+      "name": "Upper Arm",
+      "length": 100
+    },
+    {
+      "id": "elbow_to_wrist",
+      "name": "Forearm",
+      "length": 100
+    },
+    {
+      "id": "wrist_to_gripper",
+      "name": "Wrist",
+      "length": 80
+    }
+  ],
+  "homePose": {
+    "name": "home",
+    "joints": {
+      "j1": 92,
+      "j2": 85,
+      "j3": 45,
+      "j4": 108,
+      "j5": 80,
+      "j6": 152
+    }
+  },
+  "coordinateFrames": [
+    {
+      "name": "base",
+      "origin": { "x": 0, "y": 0, "z": 0 },
+      "orientation": { "w": 1, "x": 0, "y": 0, "z": 0 }
+    },
+    {
+      "name": "end_effector",
+      "origin": { "x": 0, "y": 0, "z": 0 },
+      "orientation": { "w": 1, "x": 0, "y": 0, "z": 0 }
+    }
+  ]
+}

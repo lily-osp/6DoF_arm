@@ -289,3 +289,14 @@ secrets.h
 build/
 dist/
 *.exe
+
+# Platform runtime data
+backend/data/
+backend/*.db
+
+# Lock files (keep package-lock for reproducibility)
+# package-lock.json
+
+# Temp
+*.tmp
+*.temp

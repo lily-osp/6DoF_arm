@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://6dof-arm.local/schemas/robot.schema.json",
+  "title": "RobotDefinition",
+  "description": "Schema for a robotic arm definition including joints, links, and poses.",
+  "type": "object",
+  "required": ["metadata", "joints", "links"],
+  "properties": {
+    "metadata": {
+      "$ref": "#/$defs/RobotMetadata"
+    },
+    "joints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/JointDefinition"
+      },
+      "description": "Ordered list of joints from base to end-effector."
+    },
+    "links": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/LinkDefinition"
+      },
+      "description": "Rigid structural members connecting joints."
+    },
+    "homePose": {
+      "$ref": "#/$defs/PoseDefinition",
+      "description": "Default home/resting pose for the robot."
+    },
+    "coordinateFrames": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CoordinateFrame"
+      },
+      "description": "Named coordinate frames used for kinematics."
+    }
+  },
+  "additionalProperties": false,
+
+  "$defs": {
+    "RobotMetadata": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "author": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "JointDefinition": {
+      "type": "object",
+      "required": ["id", "name", "type", "min", "max", "home", "axis", "parentLink", "childLink"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "enum": ["revolute", "prismatic"]
+        },
+        "min": {
+          "type": "number",
+          "description": "Minimum joint limit in degrees (revolute) or mm (prismatic)."
+        },
+        "max": {
+          "type": "number",
+          "description": "Maximum joint limit in degrees (revolute) or mm (prismatic)."
+        },
+        "home": {
+          "type": "number",
+          "description": "Home position value in degrees or mm."
+        },
+        "axis": {
+          "type": "string",
+          "enum": ["x", "y", "z"],
+          "description": "Axis of rotation (revolute) or translation (prismatic)."
+        },
+        "parentLink": {
+          "type": "string",
+          "description": "ID of the link this joint attaches to (proximal side)."
+        },
+        "childLink": {
+          "type": "string",
+          "description": "ID of the link this joint drives (distal side)."
+        },
+        "dhParams": {
+          "$ref": "#/$defs/DHParams",
+          "description": "Optional Denavit-Hartenberg parameters for forward kinematics."
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "DHParams": {
+      "type": "object",
+      "required": ["a", "alpha", "d", "theta"],
+      "properties": {
+        "a": {
+          "type": "number",
+          "description": "Link length (distance along x_i from z_i to z_{i+1})."
+        },
+        "alpha": {
+          "type": "number",
+          "description": "Link twist (angle about x_i from z_i to z_{i+1}) in degrees."
+        },
+        "d": {
+          "type": "number",
+          "description": "Link offset (distance along z_i from x_{i-1} to x_i)."
+        },
+        "theta": {
+          "type": "number",
+          "description": "Joint angle (angle about z_i from x_{i-1} to x_i) in degrees."
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "LinkDefinition": {
+      "type": "object",
+      "required": ["id", "name", "length"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "length": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Physical length in mm."
+        },
+        "mesh": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string",
+              "description": "Path or URI to the mesh file."
+            },
+            "format": {
+              "type": "string",
+              "enum": ["stl", "obj", "step"]
+            },
+            "scale": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Uniform scale factor for the mesh."
+            }
+          },
+          "required": ["file", "format"],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "PoseDefinition": {
+      "type": "object",
+      "required": ["name", "joints"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "joints": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Map of jointId to angle (degrees) or position (mm)."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 timestamp when this pose was recorded."
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "CoordinateFrame": {
+      "type": "object",
+      "required": ["name", "origin", "orientation"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin": {
+          "$ref": "#/$defs/Vector3D"
+        },
+        "orientation": {
+          "$ref": "#/$defs/Quaternion"
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "Vector3D": {
+      "type": "object",
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+
+    "Quaternion": {
+      "type": "object",
+      "required": ["w", "x", "y", "z"],
+      "properties": {
+        "w": { "type": "number" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

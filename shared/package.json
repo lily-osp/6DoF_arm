@@ -1,0 +1,17 @@
+{
+  "name": "@6dof/shared",
+  "version": "0.1.0",
+  "description": "Shared schema and type definitions for the 6DoF robotic arm platform.",
+  "type": "module",
+  "main": "types/index.ts",
+  "types": "types/index.ts",
+  "exports": {
+    ".": "./types/index.ts",
+    "./schemas/*": "./schemas/*"
+  },
+  "files": [
+    "types",
+    "schemas"
+  ],
+  "license": "MIT"
+}
